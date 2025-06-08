@@ -47,8 +47,9 @@ class UserRegistration(http.Controller):
             if partner:
                 # Update the email field in the partner model
                 partner.sudo().write({'email': post.get('email')})
+
+         # Send verification email first (before allowing login)
+        return request.redirect("/check-your-email")  # Redirect to an email confirmation page        
                 
-        # Send verification email first (before allowing login)
-        return request.redirect("/check-your-email")  # Redirect to an email confirmation page
 
     
